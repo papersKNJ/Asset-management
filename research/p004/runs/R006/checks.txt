@@ -1,0 +1,11 @@
+market dates levels returns start end archive direct overlap mismatch ([(4192, 1605, 1603, datetime.date(2017, 11, 20), datetime.date(2025, 12, 30), 1444, 54, 0, 0)],)
+proxy vs observed n MAE RMSE max_bp corr ([(1603, 0.37451099578322317, 2.5872924765982055, 64.31578811015387, 0.9998083865480392)],)
+observed max OLS differences ((3.552713678800501e-15, 3.1086244689504383e-15, 5.329070518200751e-15, 4.6629367034256575e-15),)
+observed first, last, months, all, tickers, member, member tickers ([(datetime.date(2021, 1, 29), datetime.date(2025, 12, 30), 60, 20421, 356, 11889, 263)],)
+observed min max eligible members ([(193, 200)],)
+supplemental max OLS differences ((3.9968028886505635e-15, 4.440892098500626e-15, 5.329070518200751e-15, 4.6629367034256575e-15),)
+supplemental first, last, months, all, tickers, member, member tickers ([(datetime.date(2010, 1, 29), datetime.date(2025, 12, 30), 192, 61193, 383, 38175, 382)],)
+supplemental min max eligible members ([(193, 200)],)
+proxy max OLS differences ((4.218847493575595e-15, 3.9968028886505635e-15, 4.884981308350689e-15, 5.551115123125783e-15),)
+sensitivity ([('beta', 11889, 0.0019395583260988767, 0.0010052613112454534, 0.006771331561161055, 0.9999423411212649), ('downside_beta', 11889, 0.011126559943958723, 0.0031978972565473995, 0.04857962815352499, 0.9983938309685584), ('upside_beta', 11889, 0.011891550438360494, 0.004520836019180852, 0.04717967242995977, 0.9989064633410614)],)
+PASS
