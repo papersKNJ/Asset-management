@@ -1,0 +1,102 @@
+{
+  "regimes": {
+    "HL-RV": {
+      "window": 21,
+      "quantile": 0.5,
+      "min_obs": 252,
+      "label": "고변동(실현변동성)"
+    },
+    "HL-MS": {
+      "threshold": 0.5,
+      "label": "고변동(마르코프 전환)"
+    },
+    "TC-VR": {
+      "q": 5,
+      "window": 252,
+      "threshold": 1.0,
+      "label": "추세 우세(분산비)"
+    }
+  },
+  "rs": {
+    "min_train": 1000,
+    "search_reps": 10,
+    "seed": 0
+  },
+  "sensitivity": {
+    "HL-RV": {
+      "quantile": [
+        0.667,
+        0.8
+      ]
+    },
+    "HL-MS": {
+      "threshold": [
+        0.3,
+        0.7
+      ]
+    },
+    "TC-VR": [
+      {
+        "name": "W126",
+        "window": 126
+      },
+      {
+        "name": "W504",
+        "window": 504
+      },
+      {
+        "name": "q10",
+        "q": 10
+      },
+      {
+        "name": "중앙값 기준",
+        "threshold": "median",
+        "min_obs": 252
+      }
+    ],
+    "confirm_days": 3
+  },
+  "cost_scenarios": {
+    "ticks": [
+      0,
+      1,
+      2
+    ],
+    "tick_table": [
+      {
+        "start": "2015-07-20",
+        "threshold": 10.0,
+        "below": 0.01,
+        "above": 0.05
+      }
+    ],
+    "sweep": {
+      "ticks": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        10
+      ]
+    }
+  },
+  "real_benchmark": {
+    "index": "코스피 200 월별 양매도 5% OTM",
+    "reference": "코스피 양매도 5% OTM지수"
+  },
+  "regression": {
+    "samples": [
+      {
+        "name": "전체",
+        "from": "2015-08-01",
+        "to": "2026-12-31"
+      },
+      {
+        "name": "2026년 제외",
+        "from": "2015-08-01",
+        "to": "2025-12-31"
+      }
+    ]
+  }
+}

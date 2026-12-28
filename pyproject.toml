@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kospi-strangle"
+version = "0.1.0"
+description = "KOSPI 200 monthly short strangles: regime filters, exits and VKOSPI forecasts"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.3,<3", "pandas>=3.0,<4", "scipy>=1.17,<2",
+  "statsmodels>=0.15,<0.16", "arch>=9,<10", "matplotlib>=3.10,<4",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "ruff>=0.12"]
+
+[project.scripts]
+strangle = "strangle.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+strangle = ["configs/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I"]

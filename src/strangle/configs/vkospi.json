@@ -1,0 +1,41 @@
+{
+  "portfolio": {
+    "otm": [
+      0.05,
+      0.1
+    ],
+    "strike_step": 2.5
+  },
+  "forecast": {
+    "main_model": "Ridge"
+  },
+  "rule1": {
+    "q_grid": [
+      0.9,
+      0.95,
+      0.975,
+      0.99
+    ],
+    "q_base": 0.95,
+    "min_obs": 252,
+    "models_at_base": [
+      "HAR-IV+VIX",
+      "PCA-HAR(BIC)",
+      "RF",
+      "결합(평균)"
+    ]
+  },
+  "rule2": {
+    "threshold": 0.0,
+    "models": [
+      "Ridge",
+      "PCA-HAR(BIC)",
+      "HAR-IV",
+      "HAR-IV+VIX",
+      "결합(평균)"
+    ]
+  },
+  "outliers": [
+    "2019-04-10"
+  ]
+}
