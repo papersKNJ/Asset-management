@@ -1,0 +1,20 @@
+# Market data, analysis outputs and local notebooks stay off the remote.
+data/
+private/
+runs/
+results/
+*.ipynb
+*.parquet
+*.pkl
+*.zip
+*.csv
+!reports/**/*.csv
+.env*
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
