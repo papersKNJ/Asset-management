@@ -4,7 +4,7 @@
 
 ## 공개 자료로 확인하기
 
-저장소 루트에서 Python 3.12로 `python research/theta/review.py`를 실행한다. 표준 라이브러리만 사용한다. R002와 R007 기준 성과, R005 귀속 합계, R006 신호 분류 및 동률, R008 부족액 감소율을 교차 점검한다. R009~018은 신호 수, 조기 환매 귀속, 공통 대조군 성과, 예측 표본, 위험 예산, 회복 이익을 대조한다. 이 검사는 원시 가격을 재생하지 않는다.
+저장소 루트에서 Python 3.12로 `python research/theta/review.py`를 실행한다. 표준 라이브러리만 사용한다. R002와 R007 기준 성과, R005 귀속 합계, R006 신호 분류 및 동률, R008 부족액 감소율을 교차 점검한다. R009~018은 신호 수, 조기 환매 귀속, 공통 대조군 성과, 예측 표본, 위험 예산, 회복 이익을 대조한다. R019~020은 초기 발동 시점 이동, 환매 격차, IV 기여 합계, Holm 보정과 연도별 예측 오차를 점검한다. 이 검사는 원시 가격을 재생하지 않는다.
 
 ## 분석 이력
 
@@ -28,8 +28,10 @@
 |[R016](runs/R016/RUN.md)|[코드](runs/R016/analyze.py) · [주요 표](../../reports/theta/R016_performance.csv)|진입 IV·예상 RV와 위험 예산|
 |[R017](runs/R017/RUN.md)|[코드](runs/R017/analyze.py) · [주요 표](../../reports/theta/R017_scores.csv)|국면 정보의 추가 예측력과 노출 통제|
 |[R018](runs/R018/RUN.md)|[코드](runs/R018/analyze.py) · [주요 표](../../reports/theta/R018_performance.csv)|실현변동성별 회복과 상태별 손절|
+|[R019](runs/R019/RUN.md)|[코드](runs/R019/analyze.py) · [주요 표](../../reports/theta/R019_effects.csv)|초기 IV 재평가, 국면 환매와 신호 유보|
+|[R020](runs/R020/RUN.md)|[코드](runs/R020/analyze.py) · [주요 표](../../reports/theta/R020_tests.csv)|국소투영, VAR, 최초 발동과 순차 예측|
 
-R009~018 번호를 누르면 각 보고서와 공개 집계표를 볼 수 있다. 보고서에서 P001 루트는 이 디렉터리다. 내부 경로는 일반화했고 R009 사례의 세부 시세는 생략했다. 파일명이 언급된 자료 중 원장·일별 경로·훈련 입력·실행 로그는 공개하지 않는다. R012~018의 [검증 기록](reviews)과 [원자료 보유자용 대사 코드](tests)는 별도로 제공한다.
+R009~020 번호를 누르면 각 보고서와 공개 집계표를 볼 수 있다. 보고서에서 P001 루트는 이 디렉터리다. 내부 경로는 일반화했고 R009 사례의 세부 시세는 생략했다. 파일명이 언급된 자료 중 원장·일별 경로·훈련 입력·실행 로그는 공개하지 않는다. R012~020의 [검증 기록](reviews)과 [원자료 보유자용 대사 코드](tests)는 별도로 제공한다.
 
 ## 입력을 보유한 경우
 
@@ -73,7 +75,27 @@ python runs/R018/analyze.py
 
 R012~018 검사는 각 실행 이후 같은 폴더에서 `python tests/test_R018.py` 형식으로 실행한다. R014·016·017 검사에는 추가 인자 `"$V"`를 준다.
 
+## R019·020 재실행
+
+R019는 위 실행의 결과와 R002의 states.csv, R020은 R019의 months.csv와 data/interim의 vkospi.parquet 및 expiry_table.parquet도 사용한다. R020은 statsmodels 0.15.0, pyarrow 24.0.0, Matplotlib 3.11.2를 사용했다. 그림을 다시 그릴 때 한글 글꼴이 필요하다. [참고 문헌](literature/R020.md)
+
+~~~bash
+# research/theta에서 실행
+python runs/R019/analyze.py "$V"
+python tests/test_R019.py "$V"
+python runs/R020/build.py "$V"
+python runs/R020/analyze.py
+python runs/R020/stress.py "$V"
+python runs/R020/plot.py
+python tests/test_R020.py "$V"
+~~~
+
+원자료용 검산 코드는 입력과 중간 자료를 직접 읽는다. 공개한 [집계 검토 코드](review.py)는 이들 없이 실행할 수 있다. R019 개별 시세와 원장, R020 일별 보간 자료·행별 예측, 입력 해시와 로그는 배포하지 않는다.
+
 ## 집계표 읽기
+
+- R019의 obs·flatIV는 첫 이틀의 관측·IV 고정 발동 수다. hybrid는 이틀만 IV를 고정한 후 관측 경로로 복귀한 만기 전 발동 수다. comparison의 gap은 비용 전 B−SL-b, gapnet은 비용 후 차이다.
+- R020 tests의 H048은 1시차 계수와 구간을 표시하고 p·holm은 두 시차 공동검정에 적용한다. stress는 주검정 이후 분석이다. forecast_scores에서 baseRMSE와 baseMAE는 거래량 위축을 제외한 모형의 오차다.
 
 - R005의 A·B·C는 각각 시간·지수·IV 기여다. D·G·T·V·E는 Delta·Gamma·Theta·Vega·근사 잔차다. day3은 3거래일 이후다. 블록 구간은 133주기에서 월물 순서를 고려해 정상 블록 재표집했다.
 - R006의 early는 첫 두 거래일을 뜻한다. IV 일치 검증에서 B_prior는 원 목표 금리까지 일치시킨 경우다.

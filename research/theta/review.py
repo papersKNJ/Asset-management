@@ -106,3 +106,60 @@ for ref in ("F8", "D"):
     result = one("R018_preserved", case="main", rule="M", ref=ref)
     assert isclose(float(result["amount"]) / float(result["potential"]), float(result["share"]))
 print("PASS: published aggregates agree across R009-R018.")
+
+# R019. Retain the original entry denominators for both pricing paths.
+freq = [one("R019_frequency", goal="S1", sample="all", C=c) for c in ("0", "1")]
+assert sum(int(row["n"]) for row in freq) == 133
+for row in freq:
+    assert float(row["obs"]) == float(row["d1"]) + float(row["d2"])
+    assert float(row["total"]) == float(row["obs"]) + float(row["latefirst"])
+    assert float(row["obs"]) - float(row["flatIV"]) == float(row["added"]) - float(row["lost"])
+
+
+def total(field):
+    return sum(float(row[field]) for row in freq)
+
+
+assert total("total") == 82 and total("obs") == 59
+assert total("obs") - total("flatIV") == 21
+assert total("accelerated") - total("delayed") == 17
+assert total("total") - total("hybrid") == 4
+gaps = [(float(r["obs"]) - float(r["flatIV"])) / int(r["n"]) for r in freq]
+assert isclose(100 * (gaps[0] - gaps[1]), float(one("R019_effects", hyp="H013")["estimate"]))
+for sample in ("all", "common"):
+    keep, rescan = [
+        one("R019_comparison", policy=k, mode="orig", sample=sample) for k in ("keep", "rescan")
+    ]
+    for row in (keep, rescan):
+        assert isclose(float(row["B"]) - float(row["SL"]), float(row["gap"]))
+    expected = float(one("R019_effects", hyp="H014")["estimate"]) if sample == "all" else 0
+    assert isclose(float(rescan["gap"]) - float(keep["gap"]), expected, abs_tol=1e-9)
+
+# R020. Compare contributions with identical samples and check Holm across six tests.
+tests = sorted(read("R020_tests"), key=lambda r: float(r["p"]))
+assert len(tests) == 6
+adjusted = 0
+for i, row in enumerate(tests):
+    adjusted = min(1, max(adjusted, (len(tests) - i) * float(row["p"])))
+    assert isclose(adjusted, float(row["holm"]))
+assert [r["hyp"] for r in tests if float(r["holm"]) < 0.05] == ["H048_iv30"]
+for y in ("ab", "iv30"):
+    joint = one("R020_granger", series="iv30", sample="all", lags="2", source="dry", y=y)
+    result = one("R020_tests", hyp="H048_" + y)
+    assert isclose(float(result["p"]), float(joint["p"]))
+    assert isclose(float(result["est"]), float(joint["lag1"]))
+for h in ("1", "2", "3", "5", "10"):
+    rows = read("R020_roll_lp", sample="all", h=h)
+    parts = {r["y"]: float(r["est"]) for r in rows}
+    assert len({r["n"] for r in rows}) == 1
+    assert isclose(parts["delta"], parts["rvchg"] + parts["gapchg"], abs_tol=1e-9)
+    assert isclose(parts["diff"], parts["gapchg"] - parts["rvchg"], abs_tol=1e-9)
+for series in ("iv30", "vk"):
+    full = one("R020_forecast_scores", series=series, period="all")
+    years = [r for r in read("R020_forecast_scores", series=series) if r["period"].isdigit()]
+    assert sum(int(r["n"]) for r in years) == int(full["n"])
+    for metric in ("mae", "baseMAE", "rmse", "baseRMSE"):
+        power = 2 if "rmse" in metric.lower() else 1
+        pooled = sum(int(r["n"]) * float(r[metric]) ** power for r in years) / int(full["n"])
+        assert isclose(pooled, float(full[metric]) ** power)
+print("PASS: R019 timing and execution effects, R020 decomposition, Holm and forecast errors.")
