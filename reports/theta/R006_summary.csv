@@ -1,0 +1,16 @@
+group,scenario,n,hits,early,no_signal,delayed,same,faster,median_delay
+all,iv_fixed,133,101,63,32,24,44,14,
+all,spot_fixed,133,101,79,32,3,69,16,
+all,time_only,133,121,117,12,1,50,35,
+hit,iv_fixed,89,82,55,7,24,44,14,2.0
+hit,spot_fixed,89,88,70,1,3,69,16,1.0
+hit,time_only,89,86,84,3,1,50,35,3.0
+early,iv_fixed,67,62,47,5,20,39,3,2.5
+early,spot_fixed,67,67,65,0,2,58,7,1.5
+early,time_only,67,67,66,0,1,50,16,3.0
+later,iv_fixed,22,20,8,2,4,5,11,2.0
+later,spot_fixed,22,21,5,1,1,11,9,1.0
+later,time_only,22,19,18,3,0,0,19,
+none,iv_fixed,44,19,8,25,0,0,0,
+none,spot_fixed,44,13,9,31,0,0,0,
+none,time_only,44,35,33,9,0,0,0,

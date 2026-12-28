@@ -1,0 +1,5 @@
+!runs/
+!runs/**/
+!runs/**/*.py
+runs/**/*.txt
+outputs/

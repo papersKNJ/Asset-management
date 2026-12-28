@@ -1,0 +1,6 @@
+scenario,first,early,all,strict_first,ties_first,kept67
+original,115,117,121,115,0,66
+A,54,55,56,46,8,29
+B,51,52,53,43,8,26
+B_prior,51,52,53,43,8,26
+mixed_same_rate,115,117,121,115,0,66

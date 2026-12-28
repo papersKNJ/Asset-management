@@ -1,0 +1,6 @@
+test,early_iv_fixed,early_spot_fixed,early_time_only,lost_iv_fixed,lost_spot_fixed,lost_time_only,diff_pp
+base,63,79,117,20,2,1,13.533834586466165
+open+0.25d,73,79,128,17,2,0,11.278195488721805
+published_close,63,99,117,20,0,1,15.037593984962406
+scenario_target_x0.95,68,83,128,18,1,0,12.781954887218046
+scenario_target_x1.05,50,77,89,29,2,10,20.30075187969925
