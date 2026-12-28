@@ -1,6 +1,6 @@
 # 진입 필터와 청산 규칙의 효과를 분리하기
 
-[전체 연구](../README.md) · [실행 순서](../src/strangle/regime/study.py) · [설정](../src/strangle/configs/regime.json)
+[전체 연구](../README.md) · [P001 전체 결과](../research/theta/RESULTS.md) · [실행 순서](../src/strangle/regime/study.py) · [설정](../src/strangle/configs/regime.json)
 
 월물별로 동일한 콜·풋을 고정한 뒤 진입 여부와 청산 여부만 바꾼다. 기본 표본은 5% OTM 133개 월물이다. 10% OTM에서는 두 다리 중 하나가 롤일에 종일 미체결인 월물 2개를 더 제외했다. [행사가 폭 비교](../reports/regime/widths.csv)는 공통 131개 월물만 사용한다.
 

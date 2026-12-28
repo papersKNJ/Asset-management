@@ -1,4 +1,6 @@
-# 재현과 확장
+# KOSPI 200 옵션 연구 · 재현과 확장
+
+[P001 국면 필터·세타 청산](../research/theta/README.md)과 [VKOSPI 예측](../research/vkospi/README.md)이 공유하는 옵션 패키지의 사용법이다. 주식 연구는 [P004 검산 안내](../research/p004/CHECKS.md)를 따른다.
 
 [전체 연구](../README.md) · [입력 처리](../src/strangle/data.py) · [명령줄](../src/strangle/cli.py) · [환경 고정](../requirements.txt)
 
@@ -10,12 +12,21 @@
 python -m pip install -r requirements.txt
 python -m pip install -e .
 python -m pytest -q
-ruff check .
-ruff format --check .
+ruff check src/strangle tests examples
+ruff format --check src/strangle tests examples
 python examples/one_cycle.py
 ```
 
 [테스트](../tests)는 행사가 동률·미체결, 시가 대체, 만기 정산, 전일 신호, 연속 확인, 청산 이월·재진입, 비용, 일별 복리, IV 역산, 하방편차, 짝 표본 추출, 요인 분해와 데이터 입출력을 검증한다.
+
+[5거래일 예제](../examples/one_cycle.py)는 가상 시세로 실제 선정·체결 함수를 호출한다. 두 다리를 2포인트에 팔고 만기 지급액이 5라면 손익은 −3이다. 중간에 0.9에 되사면 +1.1, 이후 3에 다시 팔면 최종 손익은 −0.9다. 이 계산으로 신호 발생일과 실제 체결일, 재진입에 따른 추가 노출을 확인할 수 있다.
+
+## 코드 검토 순서
+
+1. [행사가와 현금흐름](../src/strangle/portfolio.py)에서 월물 손익과 일별 NAV가 연결되는 방식을 확인한다.
+2. [국면 신호](../src/strangle/regime/signals.py)와 [예측 신호](../src/strangle/vkospi/signals.py)에서 주문 직전에 사용 가능한 정보를 확인한다.
+3. [국면 전환](../src/strangle/regime/execution.py), [세타 청산](../src/strangle/regime/theta.py), [개장 전 청산](../src/strangle/vkospi/preopen.py)에서 주문과 결측 호가 처리를 비교한다.
+4. [성과 지표](../src/strangle/metrics.py), [통계 검정](../src/strangle/inference.py), [테스트](../tests)에서 현금 대비 초과수익과 위험, 재표집 방식을 확인한다.
 
 ## 원본 입력이 있을 때
 

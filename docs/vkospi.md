@@ -1,6 +1,6 @@
 # VKOSPI 예측을 매매 규칙으로 바꾸기
 
-[전체 연구](../README.md) · [실행 순서](../src/strangle/vkospi/study.py) · [설정](../src/strangle/configs/vkospi.json)
+[전체 연구](../README.md) · [VKOSPI 연구 안내](../research/vkospi/README.md) · [실행 순서](../src/strangle/vkospi/study.py) · [설정](../src/strangle/configs/vkospi.json)
 
 예측의 지평에 따라 의사결정을 나누었다. 21일 예측은 해당 월물을 매도할지 결정하고 1일 예측은 다음 개장 때 위험을 줄일지 결정한다. 예측은 외부에서 작성된 시계열이다. 이 저장소의 실험 범위는 예측 변화량 산출부터 거래 손익 평가까지다.
 
