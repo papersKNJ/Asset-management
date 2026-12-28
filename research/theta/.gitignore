@@ -3,3 +3,6 @@
 !runs/**/*.py
 runs/**/*.txt
 outputs/
+
+!runs/**/RUN.md
+runs/**/*.npz

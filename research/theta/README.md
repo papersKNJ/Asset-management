@@ -1,10 +1,10 @@
 # P001 실험 기록과 검토 방법
 
-[연구 결과와 해석 수정](../../docs/theta-review.md) · [집계표](../../reports/theta) · [기존 패키지의 재현 절차](../../docs/reproduction.md)
+[종결 보고서](FINAL.md) · [가설](HYPOTHESES.md) · [설계](DESIGN.md) · [주장별 근거](CLAIMS.md) · [연구 결과와 해석 수정](../../docs/theta-review.md) · [집계표](../../reports/theta) · [기존 패키지의 재현 절차](../../docs/reproduction.md)
 
 ## 공개 자료로 확인하기
 
-저장소 루트에서 Python 3.12로 `python research/theta/review.py`를 실행한다. 표준 라이브러리만 사용한다. R002와 R007 기준 성과, R005 귀속 합계, R006 신호 분류 및 동률, R008 부족액 감소율을 교차 점검한다. 이 검사는 원시 가격을 재생하지 않는다.
+저장소 루트에서 Python 3.12로 `python research/theta/review.py`를 실행한다. 표준 라이브러리만 사용한다. R002와 R007 기준 성과, R005 귀속 합계, R006 신호 분류 및 동률, R008 부족액 감소율을 교차 점검한다. R009~018은 신호 수, 조기 환매 귀속, 공통 대조군 성과, 예측 표본, 위험 예산, 회복 이익을 대조한다. 이 검사는 원시 가격을 재생하지 않는다.
 
 ## 분석 이력
 
@@ -18,6 +18,18 @@
 |R006|[H016](runs/R006/analyze.py) · [IV 일치 검증](runs/R006/iv_check/check.py)|최초 신호 재계산, 시간 단독 실험의 해석 수정|
 |R007|[백테스트](runs/R007/analyze.py) · [검증](runs/R007/verify.py)|목표 배율과 보유기간·노출·성과|
 |R008|[H017](runs/R008/analyze.py)|신호 종가부터 다음 거래일 시가까지의 손익과 목표 미달|
+|[R009](runs/R009/RUN.md)|[코드](runs/R009/analyze.py) · [주요 표](../../reports/theta/R009_summary.csv)|저거래량 가격과 1·5·10계약 유보|
+|[R010](runs/R010/RUN.md)|[코드](runs/R010/analyze.py) · [주요 표](../../reports/theta/R010_greeks.csv)|환매 후 만기까지 가상 보유와 손익 귀속|
+|[R011](runs/R011/RUN.md)|[코드](runs/R011/analyze.py) · [주요 표](../../reports/theta/R011_summary.csv)|기간·노출 일치 무작위 대조|
+|[R012](runs/R012/RUN.md)|[코드](runs/R012/analyze.py) · [주요 표](../../reports/theta/R012_locked.csv)|보유 한도와 고정일 청산|
+|[R013](runs/R013/RUN.md)|[코드](runs/R013/analyze.py) · [주요 표](../../reports/theta/R013_groups.csv)|미달 원인·회복과 유동성 경고|
+|[R014](runs/R014/RUN.md)|[코드](runs/R014/analyze.py) · [주요 표](../../reports/theta/R014_strategies.csv)|거래량 급감과 7일째 경고|
+|[R015](runs/R015/RUN.md)|[코드](runs/R015/analyze.py) · [주요 표](../../reports/theta/R015_performance.csv)|미달 폭과 동적 손절|
+|[R016](runs/R016/RUN.md)|[코드](runs/R016/analyze.py) · [주요 표](../../reports/theta/R016_performance.csv)|진입 IV·예상 RV와 위험 예산|
+|[R017](runs/R017/RUN.md)|[코드](runs/R017/analyze.py) · [주요 표](../../reports/theta/R017_scores.csv)|국면 정보의 추가 예측력과 노출 통제|
+|[R018](runs/R018/RUN.md)|[코드](runs/R018/analyze.py) · [주요 표](../../reports/theta/R018_performance.csv)|실현변동성별 회복과 상태별 손절|
+
+R009~018 번호를 누르면 각 보고서와 공개 집계표를 볼 수 있다. 보고서에서 P001 루트는 이 디렉터리다. 내부 경로는 일반화했고 R009 사례의 세부 시세는 생략했다. 파일명이 언급된 자료 중 원장·일별 경로·훈련 입력·실행 로그는 공개하지 않는다. R012~018의 [검증 기록](reviews)과 [원자료 보유자용 대사 코드](tests)는 별도로 제공한다.
 
 ## 입력을 보유한 경우
 
@@ -40,9 +52,34 @@ python runs/R007/verify.py "$V"
 python runs/R008/analyze.py "$V"
 ```
 
+## R009~018 재실행
+
+R001~008에서 생성한 중간 파일을 유지한다. R016에는 R001의 cycles.csv와 data/interim/vkospi.parquet, R017에는 R002의 states.csv와 원 프로젝트 src/volkit/rg2x2.py가 추가로 필요하다. 원자료 접근 권한이 있는 경우에만 작업 사본에서 다음 명령을 실행한다.
+
+```bash
+# research/theta에서 실행
+python runs/R009/analyze.py "$V"
+python runs/R010/analyze.py "$V"
+python runs/R011/analyze.py
+python runs/R011/bootstrap.py
+python runs/R012/analyze.py "$V"
+python runs/R013/analyze.py
+python runs/R014/analyze.py "$V"
+python runs/R015/analyze.py
+python runs/R016/analyze.py "$V"
+python runs/R017/analyze.py "$V"
+python runs/R018/analyze.py
+```
+
+R012~018 검사는 각 실행 이후 같은 폴더에서 `python tests/test_R018.py` 형식으로 실행한다. R014·016·017 검사에는 추가 인자 `"$V"`를 준다.
+
 ## 집계표 읽기
 
 - R005의 A·B·C는 각각 시간·지수·IV 기여다. D·G·T·V·E는 Delta·Gamma·Theta·Vega·근사 잔차다. day3은 3거래일 이후다. 블록 구간은 133주기에서 월물 순서를 고려해 정상 블록 재표집했다.
 - R006의 early는 첫 두 거래일을 뜻한다. IV 일치 검증에서 B_prior는 원 목표 금리까지 일치시킨 경우다.
 - R007의 X는 전체 진입, A·B·C는 HL-RV·HL-MS·TC-VR 필터다. 노출은 매 보유 종가의 지수 1% 변화 감마손실 크기와 IV 1%p 상승 베가손실 크기를 bp로 합산했다. 하방편차가 0인 Sortino는 비워 두었다. ci의 finite는 유한한 비교 횟수다.
 - R008의 all은 대체가 포함 원장이다. 귀속 열에는 가격 관측 건만 사용한다. resolved는 절대 근사잔차가 미달 폭보다 큰 사례를 뺀 집단이다. no_july는 저거래량 사건 한 건 제외, no_single은 한 다리라도 일 거래량 1 이하인 사례 제외다. 규모가 작은 집단의 순위를 일반화하지 않는다.
+
+- R009~011의 환매 건수와 보유기간은 원래 무비용 경로다. R012 이후 main은 전일 양쪽 거래량 5계약 초과와 유효 시가를 적용한다. R013과 R018은 경제적 회복의 비교 시점이 다르다.
+- R016~018의 후기 68개는 이미 열람한 표본이다. R017 joint는 사후 노출을 맞춘 진단이다. R018 main은 진입 전 비중을 고정하고 양쪽 편도 1틱을 차감한다. D는 단일 손절, M은 상태별 손절, F8은 8일 고정 청산이다.
+- CAGR·MDD는 %, 순옵션 손익과 tail은 bp다. tail은 각 경로에서 가장 나쁜 5% 월물의 평균이며 개수는 올림한다. R018의 preserved 표에서 ref는 회복 기회를 측정하는 기준, share는 금액 기준 보존율(소수)이다.

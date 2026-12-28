@@ -54,3 +54,55 @@ for strategy in ("S0", "S1"):
         assert int(row["n"]) == int(b["miss"])
         assert isclose(float(row["saved"]) / float(row["deficit"]) * 100, float(row["pct"]))
 print("PASS: published aggregates agree across R002 and R005-R008.")
+
+
+# R009-R018. Use the same execution and sizing assumptions for each pair.
+def agree(a, b, fields):
+    for k in fields.split():
+        assert isclose(float(a[k]), float(b[k]), abs_tol=1e-7), (k, a, b)
+
+
+for strategy in ("S0", "S1"):
+    a = one("R009_summary", strategy=strategy, mode="base")
+    b = one("R010_buckets", strategy=strategy, bucket="all")
+    c = one("R011_summary", strategy=strategy, control="actual", seed="4018")
+    assert int(a["hits"]) == int(b["n"]) == float(c["hits"])
+    agree(a, c, "cagr mdd sortino")
+    assert isclose(float(b["strategy_bp"]) - float(b["expiry_bp"]), float(b["total"]))
+raw = one("R012_summary", case="raw", ticks="0", period="full", plan="S1")
+agree(raw, one("R011_summary", strategy="S1", control="actual", seed="4018"), "cagr tail")
+for tick in ("1", "2"):
+    fixed = one("R012_summary", case="main", ticks=tick, period="oos", plan="F8")
+    agree(fixed, one("R014_strategies", rule="F8", ticks=tick, period="post"), "cagr mdd tail")
+    agree(fixed, one("R015_performance", rule="F8", ticks=tick), "cagr mdd tail")
+for rule in ("S1", "D"):
+    half = one("R016_performance", rule=rule, mode="prospective", ticks="1")
+    annual = one("R017_performance", rule=rule, pair="annual", ticks="1")
+    agree(half, one("R018_performance", rule=rule, case="half"), "cagr mdd tail")
+    agree(annual, one("R018_performance", rule=rule, case="main"), "cagr mdd tail gamma vega rms")
+    if rule == "D":
+        gap = one("R015_performance", rule="gap", ticks="1")
+        assert isclose(float(gap["tail"]) / 2, float(half["tail"]))
+for model in "ABC":
+    groups = read("R017_counts", sample="post", model=model)
+    score = one("R017_scores", sample="S1", model=model)
+    for field in ("n", "events"):
+        assert sum(int(x[field]) for x in groups) == int(score[field])
+day3 = one("R013_groups", day="3", period="full", feature="total", group="all")
+groups = read("R018_recovery_risk", key="day3", period="all")
+assert sum(int(x["n"]) for x in groups) == int(day3["n"]) == 65
+for group in groups:
+    cells = read("R018_interaction", period="all", high=group["high"])
+    for field in ("n", "n100", "win", "target"):
+        assert sum(int(x[field]) for x in cells) == int(group[field])
+mixed = one("R018_performance", rule="M", case="main")
+for row in read("R018_performance", case="main"):
+    agree(mixed, row, "rms n")
+for ref in ("F8", "D"):
+    other = one("R018_performance", rule=ref, case="main")
+    for field in ("cagr", "mdd", "tail"):
+        delta = one("R018_comparison", ref=ref, metric=field)
+        assert isclose(float(mixed[field]) - float(other[field]), float(delta["value"]), abs_tol=1e-8)
+    result = one("R018_preserved", case="main", rule="M", ref=ref)
+    assert isclose(float(result["amount"]) / float(result["potential"]), float(result["share"]))
+print("PASS: published aggregates agree across R009-R018.")

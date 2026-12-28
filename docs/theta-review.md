@@ -1,6 +1,6 @@
 # 세타 청산의 수익 원천과 익일 환매 위험
 
-[국면 연구](regime.md) · [분석 코드와 재현 범위](../research/theta/README.md) · [집계표](../reports/theta)
+[후속 분석 및 종결 보고서](../research/theta/FINAL.md) · [국면 연구](regime.md) · [분석 코드와 재현 범위](../research/theta/README.md) · [집계표](../reports/theta)
 
 **세타 목표에 도달했다는 사실만으로 이익의 원천을 알 수 있을까?** KOSPI 200 월물 5% OTM 양매도 133주기에서 목표 도달, 신호까지의 손익, 익일 환매를 나누어 살폈다. 시간 기여가 IV 기여보다 큰 월물이 많았다. 하지만 평균 차이는 불확실했고, 목표에 사용한 IV를 바꾸면 청산 신호도 달라졌다.
 
