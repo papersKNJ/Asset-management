@@ -62,3 +62,53 @@ python -m src.risk.es_checks runs/R006
 python -m src.attribution INPUT_ROOT runs/R007
 python -m src.strategy INPUT_ROOT runs/R008
 ~~~
+## 후속 분석 R009–R014
+
+선도와 IV 위험을 추가했을 때의 차이는 IV 보완일에 집중됐다. 전체 2,426일에서 EWMA Full MC의 초과는 R011의 68건에서 R012의 62건으로 줄었다. 이 중 5건이 IV 보완일이다. 두 콜 모두 거래소 IV가 있는 2,378일에서는 54건에서 53건으로 줄었다.
+
+### 예측일 두 콜 모두 거래소 IV가 있는 표본
+
+아래는 1일 99% EWMA VaR 초과 건수다. 1%에 해당하는 기대 건수는 23.78건이다. R013은 같은 날짜에서 세 버전을 비교하며 R014는 R012의 추정창까지 필터링한다.
+
+| 방법 | R004 현물 | R011 내재 선도 | R012 결합 위험 | R014 공동 추정만 제외 | R014 전체 제외 |
+|---|---:|---:|---:|---:|---:|
+| Delta-normal | 65 | 64 | 58 | 58 | 56 |
+| Delta-gamma | 53 | 52 | 51 | 51 | 49 |
+| Cornish–Fisher | 26 | 24 | 20 | 20 | 20 |
+| Partial MC | 51 | 50 | 50 | 50 | 49 |
+| Full MC | 54 | 54 | 53 | 53 | 52 |
+
+R011 Cornish–Fisher의 1.01%가 목표에 가장 가깝다. R014에서 공동 추정만 필터링하면 EWMA 다섯 방법의 초과 날짜는 R012와 같다. 전체 제외 시 Full MC의 평균 분위 손실은 4.244→4.237bp로 변했다. 차이의 95% 블록 구간은 [−0.071, +0.050]bp다. 점수는 (손실−한도)×(초과지표−0.01)를 예측일 순자산으로 나눠 bp로 환산한 평균이며 작을수록 좋다.
+
+IV 보완일 48일을 제외하면 현물이 평균 행사가를 5% 넘게 웃도는 Deep ITM 56일 중 35일이 빠진다. 만기 사례 5건도 모두 제외된다. 동일 표본에서 진행한 사후 분석이므로 보완 자체의 인과 효과나 표본 밖의 우월성을 추론하기 어렵다.
+
+| 단계 | 공개 자료 | 비교 방법 |
+|---|---|---|
+| R009 | [매칭](tables/R009/matched.csv) · [재평가](tables/R009/repricing.csv) | Deep ITM 56일과 대조일을 비교하고 기존 한도에서 평가가격을 교체했다. |
+| R010 | [만기 사례 집계](tables/R010/summary.csv) | 사후 선택한 5건의 현물 1단위당 평균 손실과 초과 건수다. 무배당 IV 이론가에서 0건, 선도 Black과 풋콜 패리티에서 각각 5건이다. |
+| R011 | [그릭스](tables/R011/greeks_comparison.csv) · [VaR](tables/R011/comparison.csv) | 보유 행사가를 제외한 월물 콜·풋 3~5쌍으로 선도를 추정하고 당일 내재 보유비용을 고정했다. 이후 손익은 R004 종가로 유지했다. |
+| R012 | [모형별 성과](tables/R012/comparison.csv) · [차이 구간](tables/R012/intervals.csv) | 현물 수익률, 할인선도 베이시스 혁신, 두 콜의 로그 IV 변화에 결합 정규 충격을 적용했다. 만기 정산 시 추가 충격은 0이다. |
+| R013 | [표본별 성과](tables/R013/comparison.csv) · [짝비교](tables/R013/paired.csv) | 기존 예측을 유지하고 예측일에 두 콜 모두 거래소 IV가 있는 날을 골랐다. |
+| R014 | [추정창 비교](tables/R014/comparison.csv) · [CF 분해](tables/R014/cf_bridge.csv) | 250거래일 내 변화율의 양 끝에서 보완 IV를 제외했다. cov_only는 공동 추정만, strict는 현물과 CF 손실률까지 필터링했다. |
+
+### 후속 분석 실행 순서
+
+위 R003–R008 실행 후 시작한다. 추가 입력은 INPUT_ROOT/data/interim 아래의 k200_futures.parquet과 동일 만기 풋이 포함된 옵션 체인이다. R009와 R010은 새 출력 경로가 필요하다. 나머지 단계는 기존 실행 결과를 덮어쓸 수 있으므로 별도 작업 폴더를 사용한다. 원자료 없이 실행 가능한 검사는 verify.py, 기존 단위 테스트, 아래 첫 두 명령이다.
+
+~~~sh
+python src/r009/R009_A.py --self-test
+python src/r009/test_v2.py
+python src/r009/reproduce.py INPUT_ROOT/data/interim/k200_options.parquet runs/R009
+python -m src.expiry_bridge INPUT_ROOT runs/R010/tables
+python -m src.verify_expiry
+python -c "from pathlib import Path; [Path(f'runs/R{i:03}').mkdir(parents=True, exist_ok=True) for i in range(11,15)]"
+python -m src.forward_risk INPUT_ROOT
+python -m src.compare_forward
+python -m src.joint_risk
+python -m src.compare_joint
+python -m src.verify_joint
+python -m src.krx_only
+python -m src.filtered_joint
+python -m src.compare_filtered
+python -m src.check_filtered
+~~~

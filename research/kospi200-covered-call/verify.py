@@ -46,7 +46,28 @@ def main():
         assert zone(int(r["hit"])+int(r["missing"])) == r["zone"]
     for r in read("R008","sources"):
         assert isclose(float(r["change"]),sum(float(r[k]) for k in ("price","dividend","option","interest")),abs_tol=1e-7)
-    print("OK: VaR, ES, traffic lights and strategy attribution")
+    assert {r["pricing"]:int(r["hits"]) for r in read("R010")} == dict(close=5,iv=0,black=5,parity=5)
+    fwd = {key(r):r for r in read("R011","comparison") if r["sample"]=="all"}
+    joint = {(key(r),r["version"],r["sample"]):r for r in read("R012","comparison")}
+    sample = {(key(r),r["version"],r["sample"]):r for r in read("R013","comparison")}
+    final = read("R014","comparison")
+    assert len(final)==20 and len(fwd)==10
+    for k in risk:
+        assert fwd[k]["old_hits"] == risk[k]["breaches"]
+        assert fwd[k]["new_hits"] == joint[k,"R011","all"]["hits"]
+        for version in ("R004","R011","R012"):
+            krx, proxy = (sample[k,version,s] for s in ("krx","proxy"))
+            assert (krx["n"],proxy["n"]) == ("2378","48")
+            assert int(krx["hits"])+int(proxy["hits"]) == int(joint[k,version,"all"]["hits"])
+    for row in final:
+        ref = sample[key(row),"R012","krx"]
+        assert ref["hits"] == row["old"]
+        assert isclose(float(ref["score_bp"]),float(row["old_score"]))
+        assert int(row["new"]) == int(row["old"])+int(row["added"])-int(row["removed"])
+        assert isclose(float(row["pct"]),100*int(row["new"])/2378)
+        if row["method"]=="EWMA" and row["version"]=="cov_only":
+            assert row["added"]==row["removed"]=="0"
+    print("OK: VaR, ES, traffic lights, attribution and matched IV samples")
 
 
 if __name__ == "__main__":
