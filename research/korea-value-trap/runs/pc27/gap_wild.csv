@@ -1,0 +1,13 @@
+model,gap,variable,controls,n,partial_R2,p_wild
+held,base,dw,macro,97,0.10717279776908598,0.1167
+held,base,dw,plus6,97,0.07495537867711893,0.1326
+held,base,weak_DS,macro,97,0.15706473615027297,0.0216
+held,base,weak_DS,plus6,97,0.16884027200403345,0.0196
+ex_electronics,base,dw,macro,97,0.03688155032322545,0.2496
+ex_electronics,base,dw,plus6,97,0.017921941111227316,0.2747
+ex_electronics,base,weak_DS,macro,97,0.05688982486566406,0.1007
+ex_electronics,base,weak_DS,plus6,97,0.03570922746611776,0.0609
+ex_electronics,ex_electronics,dw,macro,97,0.034325312277194396,0.2515
+ex_electronics,ex_electronics,dw,plus6,97,0.00469909244722898,0.5714
+ex_electronics,ex_electronics,weak_DS,macro,97,0.08931294813321974,0.0829
+ex_electronics,ex_electronics,weak_DS,plus6,97,0.050539467072855095,0.1121

@@ -1,0 +1,31 @@
+from signals import *
+import matplotlib as mpl
+mpl.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
+mpl.rcParams.update({'font.family':'Malgun Gothic','axes.unicode_minus':False,'font.size':11})
+r=pd.read_csv(OUT/'price_returns.csv').query("spec=='pool'")
+dates=pd.to_datetime(r.month)
+c=pd.read_csv(OUT/'coverage.csv').query("spec=='pool' and month<'2026-12'")
+fig,ax=plt.subplots(3,1,figsize=(11.6,8.2),sharex=True,gridspec_kw={'height_ratios':[1.3,1,1]})
+fig.subplots_adjust(left=.09,right=.96,top=.84,bottom=.13,hspace=.48)
+fig.text(.09,.935,'조건부 선별과 상시 선별의 차이는 어느 달에 생겼나',weight='bold',size=19,color='#142C41')
+fig.text(.09,.884,'2017.06 – 2026.11    |    업종 미통제 가격수익    |    편도 10bp 가정    |    주 검정 제외',color='#435766',size=11)
+v=100*(r.P3_10-r.P2_10).cumsum()
+ax[0].plot(dates,v,lw=2,color='#065769')
+ax[0].plot(dates.iloc[-1],v.iloc[-1],'o',color='#065769')
+ax[0].set_title('P3 - P2 월 수익률 차이의 누적합 (%p)',loc='left',fontweight='bold')
+ax[1].bar(dates,100*r.QD,width=22,color=np.where(r.QD<0,'#b5543d','#277c89'))
+ax[1].set_title('저평가 상위 20% 안에서 수익성 상위와 하위의 월 수익률 차이 (%p)',loc='left',fontweight='bold')
+ax[2].plot(dates,c.eligible,lw=2,color='#495f86')
+ax[2].set_title('매월 재무·유동성 요건을 통과한 종목 수',loc='left',fontweight='bold')
+ax[2].set_ylim(0,470)
+for a in ax:
+    a.axvspan(pd.Timestamp('2020-05-01'),pd.Timestamp('2021-04-01'),color='#f2c26a',alpha=.28,lw=0)
+    a.axhline(0,color='#9da9b3',lw=.7)
+    a.spines[:].set_visible(False)
+    a.grid(axis='y',alpha=.19)
+    a.tick_params(length=0,pad=6)
+    a.set_xlim(dates.min()-pd.Timedelta(days=25),dates.max()+pd.Timedelta(days=25))
+fig.text(.09,.043,'음영은 신호가 켜진 11개월이다. 이때 P3와 P2의 목표가 같아 비용 전 격차는 0이다.   자료  KRX · ECOS · DART (DartLab)',size=10,color='#425565')
+fig.savefig(ROOT/'reports/policy.png',dpi=140)

@@ -1,0 +1,16 @@
+key,label,transform,inputs,lag,stress,block
+term,국고채 장단기차,spread,ten one,2,-1,curve
+credit,회사채 신용스프레드,spread,aa three,2,1,curve
+fund,단기자금 스프레드,spread,cp cd,2,1,curve
+m2,광의통화 M2,yoy,m2,4,-1,money
+impulse,예금은행 총대출 증가율 변화,accel,loans,4,-1,money
+inflation,소비자물가,yoy,cpi,3,1,money
+retail,실질 소매판매,yoy3,retail,4,-1,demand
+capex,설비투자,yoy3,capex,4,-1,demand
+sentiment,소비자심리지수,gap,sentiment,2,-1,demand
+ip,광공업생산,yoy3,ip,4,-1,industry
+util,제조업 평균가동률,diff3,util,4,-1,industry
+inventory,제조업 재고율,diff3,inventory,4,1,industry
+fx,원/달러 월평균,fx3,fx,2,1,external
+exports,수출물량,yoy3,exports,3,-1,external
+tot,순상품교역조건,yoy,tot,3,-1,external

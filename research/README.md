@@ -4,15 +4,19 @@
 
 | 연구 | 읽기 시작할 문서 | 분석 코드 | 집계표 | 검토 방법 |
 |---|---|---|---|---|
+| P002 · 한국 가치주 | [연구 안내](korea-value-trap/README.md) | [회귀와 배분](korea-value-trap/src/) | [실행별 결과](korea-value-trap/runs/) | [회귀 보고서](korea-value-trap/reports/PC27.md) · [검산](korea-value-trap/verify.py) |
 | P004 · 주식 하방위험 | [보고서 작성 안내](p004/README.md) | [종목·시장 분석](p004/src/) | [실행별 원표](p004/runs/) | [표별 근거](p004/EVIDENCE.md) · [검산](p004/CHECKS.md) |
 | P001 · 옵션 국면과 청산 | [종결 보고서](theta/FINAL.md) | [국면](../src/strangle/regime/) · [세타](theta/src/) · [후속 실험](theta/runs/) | [국면](../reports/regime/) · [세타](../reports/theta/) | [검증 기록](theta/reviews/) |
 | VKOSPI · 옵션 예측 규칙 | [분석 보고서](../docs/vkospi.md) | [예측 거래 규칙](../src/strangle/vkospi/) | [전략별 결과](../reports/vkospi/) | [표본과 기준 전략](vkospi/README.md) |
 
 ## 실행 범위
 
-저장소 최상위에서 Python 3.12로 실행한다. 다음 두 명령은 표준 라이브러리로 공개 집계표를 확인한다. 전체 백테스트에 필요한 시세·체결 자료는 공개하지 않는다.
+저장소 최상위에서 Python 3.12로 실행한다. 다음 세 명령은 표준 라이브러리로 공개 집계표를 확인한다. 전체 백테스트에 필요한 시세·체결 자료는 공개하지 않는다.
 
 ~~~bash
+# P002 · 배분 성과와 회귀 집계표 검산
+python research/korea-value-trap/verify.py
+
 # P004 · 종합 보고서 표와 원표 대조
 python research/p004/verify.py
 

@@ -1,0 +1,22 @@
+table,key,fields,unit,meaning
+data_manifest,file,"url,post,utc,sha256,use",UTC·문자,출처 및 원문 해시와 사용 범위
+krx.parquet,"d,id","name,price,diff,pct,volume,value,cap,shares",원·%·주,KRX 코스피 단축코드 문자 6자리와 거래일 YYYYMMDD. diff는 기준가 대비 원화 등락
+filings,"id,corp_code,rcept_no,fs_div","date,end,year,q,assets,book,op,common_n,total_n,ok_date",원·주,접수일·분기말·총자산·지배기업 소유주 지분 또는 별도 자본·누계 영업이익·발행수량·달력 결산 검증
+accounts,"id,corp_code,end","ttm,avg_assets,profit,available_after,ordinary,rcept_no_prior,rcept_fy",원·소수·KST 일자,연간+당기누계−전년동기누계 또는 연간. 평균자산은 동기 두 시점. 마지막 접수일 다음 거래일부터 허용
+macro,month,"aa,g3,credit,short,long",연율 소수,회사채 3년·국고 3년·두 금리 차·CD91·국고 10년. 관측월 YYYY-MM
+signal,month,"train_end,observed,n,score,threshold,H,credit_H,variance,w_credit,w_change,w_slope,w_cd3",표준화점수·비율,보유월별 확장창 PC1 및 단독 신용 신호
+signal_check,month,H_daily,0 또는 1,일 금리의 월평균 적용 신호
+panel_price,"spec,month,id","T,cutoff,available_after,corp_code,vintage,sector,adv,cap,book,profit,bm,value_group,basket,w,eligible_w,P0~P5,ret,resets",KST·원·소수,pool 단일 풀 또는 sector 당시 업종. T 전 거래일까지 60일 평균 거래대금과 시총. w 바구니 안 비중. ret은 가격 진단에만 사용
+coverage,"spec,month","krx,accounts,pre_adv,post_adv,eligible,eligible_cap_share,sectors,holdings,missing_held,zero_entry,stale_held",개·소수,단계별 종목 수와 시총 비중. 마지막 달 수익은 미성숙
+price_returns,"spec,month","DR,DW,SR,SW,QD,QS,eligible,P0~P5,M,err,P*_turn,P*_10,P*_30",소수,총수익 미포함. turn 매수·매도 합산. 10과 30은 편도 비용 bp. M은 사후 평균
+contrasts,"spec,bp,pair,lag","monthly,n,annual,t,lo,hi",소수,월평균 및 12배 산술 차이와 HAC 95% 구간
+performance,"spec,bp,policy,first","last,n,cagr,cum,vol,mdd,peak_to_recovery,worst12,te0,ir0,turn,max_w",소수·개월,각 정책 가격수익 통계와 내부 기준 위험
+outcomes_price,"month,id","corp_code,end,profit,newprofit,outcome_version,delta_profit,A,fwd,mature,up",소수·논리,사후 전용. 이후 4분기 수익성 변화 및 하락 여부와 12개월 절대 가격수익
+maturity,"month,group","n,known,events,lower,upper,observed",건·비율,수익성 하락 관측 분모와 미관측 경계 및 가격 관측치
+model_targets,"spec,month,id","name,cutoff,basket,P0~P5",소수,2026년 12월 진단용 목표
+model_changes,"spec,month,policy,id","pretrade,target,change,notional_krw",소수·원,직전 목표의 가격 변동 반영 후 가상 주문 차이
+latest_orders_stress,"spec,policy,id","T_price,request_qty,request_krw,six_day_capacity,fill_qty,cancelled_qty",원·주,양수 매수 음수 매도. T 종가 환산 가상 주문
+daily_fill_stress,"spec,month,policy,d,id","adv,tradeable_proxy,fill_qty,closing_qty,pending_qty,fee",원·주,P2·P3 거래 또는 잔량 발생일 기록. 직전 거래일 기준 한도
+execution_stress,"spec,month,policy","status,ordered,unfilled,fill,fees,cash,max_w,misses",원·소수·개,각 월 독립 체결 모의. 미해결 월은 ALL
+qd_forecasts,month,"train_end,actual,mean,credit,pc,ridge,penalty",소수,실현 QD와 t−2까지 학습한 예측
+predictive_regs,"target,model,term","coef,t,lo,hi,adjR2,n",월 소수·개,H와 연속 신호의 별도 HAC 회귀
