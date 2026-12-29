@@ -6,6 +6,7 @@
 
 | 연구 | 핵심 질문 | 보고서 | 표·코드·검증 |
 |---|---|---|---|
+| **KOSPI 200 · 커버드콜** | 5% 외가격 콜 매도 시 손실 한도와 꼬리손실을 얼마나 정확히 예측하는가? | [VaR와 ES 연구](research/kospi200-covered-call/README.md) | [모형 비교](research/kospi200-covered-call/tables/R004/summary.csv) · [신호등](research/kospi200-covered-call/tables/R005/summary.csv) |
 | **P002 · 가치주** | 저평가 폭과 수익성에 따라 Deep과 Shallow의 상대성과가 달라지는가? | [성과 발생 경로](research/korea-value-trap/reports/PC28.md) · [종목 상한 검정](research/korea-value-trap/reports/PC29.md) | [연구 안내](research/korea-value-trap/README.md) · [회귀분석](research/korea-value-trap/reports/PC27.md) |
 | **P004 · 주식** | 하락장에서 더 잃는 주식은 평소에 더 버는가? | [하방 베타와 위험 인수의 대가](research/p004/REPORT.md) | [R001–R024 근거](research/p004/EVIDENCE.md) · [작성 안내](research/p004/README.md) |
 | **P001 · 옵션** | 국면에 따라 매도를 쉬거나 세타 목표로 청산하면 손실이 줄어드는가? | [국면과 세타 청산 종결 보고서](research/theta/FINAL.md) | [성과표와 그림](research/theta/RESULTS.md) · [R001–R020 검증](research/theta/README.md) |
