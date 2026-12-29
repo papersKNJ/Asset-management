@@ -6,14 +6,14 @@
 
 | 연구 | 핵심 질문 | 보고서 | 표·코드·검증 |
 |---|---|---|---|
-| **P002 · 가치주** | 저평가 폭과 수익성에 따라 Deep과 Shallow의 상대성과가 달라지는가? | [팩터 귀속과 기업별 회귀](research/korea-value-trap/reports/PC27.md) | [연구 안내](research/korea-value-trap/README.md) · [주요 검정](research/korea-value-trap/runs/pc27/primary.csv) |
+| **P002 · 가치주** | 저평가 폭과 수익성에 따라 Deep과 Shallow의 상대성과가 달라지는가? | [성과 발생 경로](research/korea-value-trap/reports/PC28.md) · [종목 상한 검정](research/korea-value-trap/reports/PC29.md) | [연구 안내](research/korea-value-trap/README.md) · [회귀분석](research/korea-value-trap/reports/PC27.md) |
 | **P004 · 주식** | 하락장에서 더 잃는 주식은 평소에 더 버는가? | [하방 베타와 위험 인수의 대가](research/p004/REPORT.md) | [R001–R024 근거](research/p004/EVIDENCE.md) · [작성 안내](research/p004/README.md) |
 | **P001 · 옵션** | 국면에 따라 매도를 쉬거나 세타 목표로 청산하면 손실이 줄어드는가? | [국면과 세타 청산 종결 보고서](research/theta/FINAL.md) | [성과표와 그림](research/theta/RESULTS.md) · [R001–R020 검증](research/theta/README.md) |
 | **VKOSPI · 옵션** | 변동성 예측으로 월물 진입과 개장 전 환매를 결정할 수 있는가? | [21일·1일 예측 규칙 비교](docs/vkospi.md) | [예측 연구 안내](research/vkospi/README.md) · [성과표](reports/vkospi/summary.csv) |
 
 ## 주요 결과
 
-- **P002**　가치주 동적 배분은 고정 50/50 대비 비용 후 연 +1.68%p였다. 6요인 알파는 +1.10%p로 95% 구간이 −0.66~+2.86%p였다. [분석과 한계](research/korea-value-trap/reports/PC27.md)
+- **P002**　가치주 동적 배분은 고정 50/50 대비 비용 후 연 +1.68%p였다. 종목별 비중을 10%로 제한해 다시 학습하면 같은 상한의 50/50 대비 연 +0.31%p로 줄었다. [상한별 비교](research/korea-value-trap/reports/PC29.md)
 
 - **P004**　107회 월별 진입에서 하방 베타 상위와 하위 집단의 비용 전 손익 차이는 월평균 +25.48bp였다. 일반 베타를 직접 추정해 헤지하면 −37.85bp였다. 두 월평균의 95% 신뢰구간이 모두 0을 포함해 독립적인 보상은 확인하기 어려웠다. [헤지별 원표](research/p004/runs/R022/grid.csv)
 - **P001**　세타 목표에 3거래일 연속 미달한 65개 월물에서 100bp 이상 추가 손실 12건은 모두 실현변동성이 높고 미달 폭이 큰 집단에 집중됐다. 이 집단도 32건 중 19건은 더 보유하는 편이 유리했다. [회복과 손실](reports/theta/R018_recovery_risk.csv)
