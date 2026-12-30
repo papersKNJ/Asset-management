@@ -1,0 +1,11 @@
+E calendar, ready, evaluation events, severity cases: 134 24 5 4
+E mean gain main, RV10: 0.0 0.5775533127197595
+L calendar, ready, evaluation events, severity cases: 134 24 5 5
+L mean gain main, RV10: 0.0 0.5588785142409346
+features 192 max abs error 4.369837824924616e-13
+probability 32 max abs error 5.388911539228047e-12
+conditional_bp 32 max abs error 8.44124770082999e-12
+ev_bp 32 max abs error 1.3150014410712174e-09
+Y_bp 268 max abs error 1.1368683772161603e-13
+RV10_ev_bp 32 max abs error 5.559570581681328e-10
+PASS

@@ -1,0 +1,13 @@
+test_accounting (test_r002.Static.test_accounting) ... ok
+test_daily_omission (test_r002.Static.test_daily_omission) ... ok
+test_exercise (test_r002.Static.test_exercise) ... ok
+test_first (test_r002.Static.test_first) ... ok
+test_flags (test_r002.Static.test_flags) ... ok
+test_nonoverlap (test_r002.Static.test_nonoverlap) ... ok
+test_prior (test_r002.Static.test_prior) ... ok
+test_stats (test_r002.Static.test_stats) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.105s
+
+OK

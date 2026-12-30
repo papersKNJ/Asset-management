@@ -1,0 +1,13 @@
+test_all_months_and_r005 (test_r006.R006.test_all_months_and_r005) ... ok
+test_capture_and_tail (test_r006.R006.test_capture_and_tail) ... ok
+test_debit_and_payoff (test_r006.R006.test_debit_and_payoff) ... ok
+test_equal_at_order_only (test_r006.R006.test_equal_at_order_only) ... ok
+test_paths_and_r005 (test_r006.R006.test_paths_and_r005) ... ok
+test_scenario_and_block_counts (test_r006.R006.test_scenario_and_block_counts) ... ok
+test_signal_size_known_before_order (test_r006.R006.test_signal_size_known_before_order) ... ok
+test_terminal_ranges (test_r006.R006.test_terminal_ranges) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.393s
+
+OK

@@ -1,0 +1,5 @@
+Risk checks (stage, clock, cycle) 93 max abs error [f, roll E pp, buy E pp, roll G, buy G] [1.24365605e-11 9.74637260e-10 9.74637260e-10 1.09832853e-07
+ 1.93015400e-07]
+Monthly returns 1608 max abs errors {'H': 6.245004513516506e-16, 'roll': 9.159339953157541e-16, 'buy': 8.963940700823514e-13, 'roll5': 9.159339953157541e-16, 'prior': 5.32990318546922e-13, 'half': 6.938893903907228e-16}
+Daily paths 536 max abs error H, roll, buy [1.15463195e-14 1.04360964e-14 8.95283847e-13]
+PASS

@@ -1,0 +1,5 @@
+Paths, signals, stage fills, daily marks, probability vectors: 31 24 47 451 32
+Max errors (draw, terminal): [5.10702591e-15 4.44089210e-15]
+Max errors (v, delta, trend, rv/iv): [3.19744231e-14 9.08784159e-12 3.70814490e-14 5.55111512e-15]
+Max errors (Y bp, NAV, forecast): 5.5138116294983774e-12 5.10702591327572e-15 9.098972686416573e-10
+PASS

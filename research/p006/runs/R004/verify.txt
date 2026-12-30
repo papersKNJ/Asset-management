@@ -1,0 +1,4 @@
+Daily marks incl. first base: 2734 max abs NAV error 2.4556356947869062e-11
+Monthly returns: 670 max abs error 8.326672684688674e-16
+Five policies: U, D, 67/1340 tail, observed drawdown PASS
+Same-D checks 174 feasible 102 invalid 72 PASS

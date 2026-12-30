@@ -1,0 +1,12 @@
+cycles E 134 24 64
+cycles L 134 24 64
+refit E 134 23 60
+refit L 134 23 60
+x 744 max abs difference 6.430411758628907e-13
+R010 376 max abs difference 5.087485988042317e-12
+p 248 max abs difference 5.390188295706366e-12
+raw 248 max abs difference 2.4925839170464315e-11
+positive 248 max abs difference 1.4121042113401927e-09
+ev 496 max abs difference 1.3471463944370043e-09
+gain 496 max abs difference 1.1368683772161603e-13
+PASS

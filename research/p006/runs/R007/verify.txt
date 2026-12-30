@@ -1,0 +1,5 @@
+Stage-cycle rows and maximum return errors (H, roll, buy, choice) 268 [5.6898930e-16 6.9388939e-16 5.6898930e-16 5.6898930e-16]
+Signal features per stage (IV, dte, delta, gamma, f) 48 [3.55271368e-15 0.00000000e+00 2.98427949e-13 8.52651283e-14
+ 4.55191440e-15]
+Predictions checked (ridge bp, logistic probability) 32 [3.86535248e-12 1.30995215e-12]
+PASS

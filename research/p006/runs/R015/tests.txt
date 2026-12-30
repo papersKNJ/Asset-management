@@ -1,0 +1,15 @@
+test_asymmetry (test_r015.R015.test_asymmetry) ... ok
+test_attribution (test_r015.R015.test_attribution) ... ok
+test_bootstrap (test_r015.R015.test_bootstrap) ... ok
+test_calendar (test_r015.R015.test_calendar) ... ok
+test_cut_future_and_current_label (test_r015.R015.test_cut_future_and_current_label) ... ok
+test_fixed_severity (test_r015.R015.test_fixed_severity) ... ok
+test_korean (test_r015.R015.test_korean) ... ok
+test_missing_fill (test_r015.R015.test_missing_fill) ... ok
+test_small_edges (test_r015.R015.test_small_edges) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.229s
+
+OK
+PASS synthetic boundaries, no prior, likelihood root and wrong-sign constraint

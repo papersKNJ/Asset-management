@@ -1,0 +1,13 @@
+test_availability (test_r003.TestDaily.test_availability) ... ok
+test_bump_reprice (test_r003.TestDaily.test_bump_reprice) ... ok
+test_entry_controls (test_r003.TestDaily.test_entry_controls) ... ok
+test_external_run (test_r003.TestDaily.test_external_run) ... ok
+test_paired_and_events (test_r003.TestDaily.test_paired_and_events) ... ok
+test_positions_and_clock (test_r003.TestDaily.test_positions_and_clock) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.200s
+
+OK
+Five-point repricing: 7187 max abs errors E, G = 1.1200007588030303e-10 3.5549566756998274e-07
+P002 R011: F max abs = 5.002220859751105e-12 matched legs = 4998

@@ -1,0 +1,11 @@
+Max abs monthly difference for 5 x 134 returns: 7.216449660063518e-16
+All 134 monthly statuses, signals and 50 order checks PASS
+ policy  marks  own_count  daily_mdd       peak     trough
+      H   2681       2685   -37.0428 2018-01-29 2020-03-19
+      E   2681       2685   -36.4607 2018-01-29 2020-03-19
+      L   2681       2686   -36.8401 2018-01-29 2020-03-19
+E_match   2681       2685   -37.0794 2018-01-29 2020-03-19
+L_match   2681       2685   -37.0842 2018-01-29 2020-03-19
+E q_pct, G_pp, ES gap bp 96.68566208706903 2.8830869797720786 -1.3617972955209723
+L q_pct, G_pp, ES gap bp 96.24415304417197 3.0910019050166677 -1.5432048153218858
+Direct down-sum matching, upside difference, 67/1340 ES PASS

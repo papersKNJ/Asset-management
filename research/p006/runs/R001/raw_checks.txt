@@ -1,0 +1,9 @@
+empty index files outside option days 177
+calendar 2734 2015-08-13 2026-10-08
+raw chain 276194
+PASS | P002 matches 134 | targets 402 | zero activity entries 5
+PASS | calendar 2734 | raw monthly contract days 276194 | selected leg records 16330
+PASS | first hits 31 | order dates 50 | four-leg observations 200
+P002/R004/rolls.csv SHA256 7a50cf56303a6d972c6b021b58ad7a2ebc17822ea5175b40beeb9544d02897c4
+ordered hash of filename + binary SHA256 of each daily file
+index dab9e78434d57853180a6620a4f95f5660d55d238c09e16bda719794d6de148d options ddf53393e5258a1d60af253aa1440dbc6fb0775c62e0a1098d0cc1a069e9ac4a

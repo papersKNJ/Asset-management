@@ -1,0 +1,13 @@
+test_asof_and_truncation (test_r012.R012.test_asof_and_truncation) ... ok
+test_contribution_and_refit (test_r012.R012.test_contribution_and_refit) ... ok
+test_effective_threshold_and_corrections (test_r012.R012.test_effective_threshold_and_corrections) ... ok
+test_pairing_and_bootstrap (test_r012.R012.test_pairing_and_bootstrap) ... ok
+test_policy_and_robustness (test_r012.R012.test_policy_and_robustness) ... ok
+test_positive_mean_preserves_true_zeros (test_r012.R012.test_positive_mean_preserves_true_zeros) ... ok
+test_r011_reproduction (test_r012.R012.test_r011_reproduction) ... ok
+test_same_calendar (test_r012.R012.test_same_calendar) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.106s
+
+OK

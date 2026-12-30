@@ -1,0 +1,20 @@
+base E 24 eligible 108 strategies
+base L 24 eligible 108 strategies
+aug E 23 eligible 108 strategies
+aug L 23 eligible 108 strategies
+may E 23 eligible 108 strategies
+may L 23 eligible 108 strategies
+both E 22 eligible 108 strategies
+both L 22 eligible 108 strategies
+oct E 23 eligible 108 strategies
+oct L 23 eligible 108 strategies
+triple E 21 eligible 108 strategies
+triple L 21 eligible 108 strategies
+r010 2816 max abs difference 4.320099833421409e-12
+bounds 2112 max abs difference 6.465938895416912e-13
+prob 19008 max abs difference 5.389855228798979e-12
+ev 19008 max abs difference 1.1629026630544104e-09
+pnl 19008 max abs difference 4.973799150320701e-12
+brier 1296 max abs difference 5.871692021486297e-13
+policy 1296 max abs difference 3.752553823233029e-14
+PASS

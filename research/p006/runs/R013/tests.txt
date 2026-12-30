@@ -1,0 +1,15 @@
+test_direct_and_retrain (test_r013.R013.test_direct_and_retrain) ... ok
+test_exhibits (test_r013.R013.test_exhibits) ... ok
+test_frozen (test_r013.R013.test_frozen) ... ok
+test_no_fill_and_true_zero (test_r013.R013.test_no_fill_and_true_zero) ... ok
+test_paired_blocks (test_r013.R013.test_paired_blocks) ... ok
+test_predictions (test_r013.R013.test_predictions) ... ok
+test_r012_fees_and_base (test_r013.R013.test_r012_fees_and_base) ... ok
+test_small_ties_and_edges (test_r013.R013.test_small_ties_and_edges) ... ok
+test_timing_delete_suffix (test_r013.R013.test_timing_delete_suffix) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.643s
+
+OK
+PASS synthetic: loss threshold 60 bp, tie buys back, outside vs RV-only.

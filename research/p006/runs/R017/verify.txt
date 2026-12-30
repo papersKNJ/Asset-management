@@ -1,0 +1,17 @@
+base E 24 eligible 6 policies
+base L 24 eligible 6 policies
+sep E 23 eligible 6 policies
+sep L 23 eligible 6 policies
+dec E 23 eligible 6 policies
+dec L 23 eligible 6 policies
+both E 22 eligible 6 policies
+both L 22 eligible 6 policies
+baseline 3600 max abs difference 5.002220859751105e-12
+prob 2160 max abs difference 5.901279465092557e-12
+severity 720 max abs difference 3.2859001919405273e-07
+ev 720 max abs difference 9.115625587696741e-08
+pnl 720 max abs difference 7.105427357601002e-15
+brier 48 max abs difference 4.032885136950881e-14
+mae 48 max abs difference 9.189696648093104e-08
+policy 48 max abs difference 4.6629367034256575e-15
+PASS

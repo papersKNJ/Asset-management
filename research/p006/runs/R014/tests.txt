@@ -1,0 +1,16 @@
+test_calendar (test_r014.R014.test_calendar) ... ok
+test_cut_history (test_r014.R014.test_cut_history) ... ok
+test_direction_sum (test_r014.R014.test_direction_sum) ... ok
+test_edges_tie (test_r014.R014.test_edges_tie) ... ok
+test_exhibits (test_r014.R014.test_exhibits) ... ok
+test_full_grid (test_r014.R014.test_full_grid) ... ok
+test_labels_and_switches (test_r014.R014.test_labels_and_switches) ... ok
+test_omitted_vs_direct (test_r014.R014.test_omitted_vs_direct) ... ok
+test_resampling (test_r014.R014.test_resampling) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.869s
+
+OK
+PASS synthetic 4 signals: both edges inside, asymmetric weights, break-even 60 buys back.
+R013 unadjusted & RV-only replacement: 320 rows matched.

@@ -1,0 +1,14 @@
+test_calendar (test_r016.R016.test_calendar) ... ok
+test_exports (test_r016.R016.test_exports) ... ok
+test_firth (test_r016.R016.test_firth) ... ok
+test_fixed_terms (test_r016.R016.test_fixed_terms) ... ok
+test_no_current_label (test_r016.R016.test_no_current_label) ... ok
+test_r015 (test_r016.R016.test_r015) ... ok
+test_retrain (test_r016.R016.test_retrain) ... ok
+test_score_accounting (test_r016.R016.test_score_accounting) ... ok
+test_synthetic (test_r016.R016.test_synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.931s
+
+OK

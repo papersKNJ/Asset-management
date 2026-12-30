@@ -1,0 +1,14 @@
+test_calendar_and_ineligible (test_r010.R010.test_calendar_and_ineligible) ... ok
+test_cash_error_is_parallel_shift (test_r010.R010.test_cash_error_is_parallel_shift) ... ok
+test_historical_order_ledger (test_r010.R010.test_historical_order_ledger) ... ok
+test_integral_and_tail_sign (test_r010.R010.test_integral_and_tail_sign) ... ok
+test_relative_return_and_oracle_isolation (test_r010.R010.test_relative_return_and_oracle_isolation) ... ok
+test_resampling_and_refits (test_r010.R010.test_resampling_and_refits) ... ok
+test_score_denominator_and_errors (test_r010.R010.test_score_denominator_and_errors) ... ok
+test_timing_and_unseen_current_outcomes (test_r010.R010.test_timing_and_unseen_current_outcomes) ... ok
+test_window_slope_and_limits (test_r010.R010.test_window_slope_and_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.402s
+
+OK

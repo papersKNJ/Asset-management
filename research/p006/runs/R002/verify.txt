@@ -1,0 +1,7 @@
+TR endpoints 135 ca031b7e302b019a26967403ee04e8f7f73aadbd912cb33a4923de6d90a7cd5f
+m=0 sold=0 NAV=5557.82258388 CAGR=16.622840 ES=10.736778 valid=2734
+m=2 sold=132 NAV=2213.17585479 CAGR=7.382132 ES=9.684701 valid=2697
+m=5 sold=134 NAV=3242.34603107 CAGR=11.122124 ES=10.055643 valid=2685
+m=8 sold=129 NAV=2851.24397159 CAGR=9.848874 ES=10.644677 valid=2520
+PASS daily NAV rebuilt, including missing marks. Max abs error 1.1823431123048067e-11
+PASS purchase clock, monthly maturity, sale quantities, terminal wealth and ES

@@ -1,0 +1,13 @@
+test_bootstrap_rematch (test_r005.Roll.test_bootstrap_rematch) ... ok
+test_clock_and_population (test_r005.Roll.test_clock_and_population) ... ok
+test_cost_slope (test_r005.Roll.test_cost_slope) ... ok
+test_execution_independence (test_r005.Roll.test_execution_independence) ... ok
+test_fees_and_payout (test_r005.Roll.test_fees_and_payout) ... ok
+test_no_fill_no_charge (test_r005.Roll.test_no_fill_no_charge) ... ok
+test_paired_accounting (test_r005.Roll.test_paired_accounting) ... ok
+test_tail_and_mdd (test_r005.Roll.test_tail_and_mdd) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.248s
+
+OK

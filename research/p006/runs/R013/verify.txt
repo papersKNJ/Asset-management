@@ -1,0 +1,18 @@
+base E 24 signals 72 policy rows
+base L 24 signals 72 policy rows
+aug E 23 signals 72 policy rows
+aug L 23 signals 72 policy rows
+may E 23 signals 72 policy rows
+may L 23 signals 72 policy rows
+both E 22 signals 72 policy rows
+both L 22 signals 72 policy rows
+prior 1920 max abs difference 4.320099833421409e-12
+p 480 max abs difference 5.3883009165645035e-12
+start 960 max abs difference 1.4146337434794987e-09
+bounds 2880 max abs difference 2.1582735598713043e-13
+severity 8640 max abs difference 1.4146337434794987e-09
+ev 8640 max abs difference 1.3480558891387773e-09
+realized_bp 8640 max abs difference 9.663381206337363e-13
+mae 576 max abs difference 2.000462018258986e-10
+mean_bp 576 max abs difference 1.0352829704629585e-14
+PASS

@@ -1,0 +1,5 @@
+Rows, states, two-leg pairs with settlement, model fits 268 48 47 160
+Max state errors v, D, G, P: [3.19744231e-14 8.99547103e-12 4.29878355e-13 6.00408612e-13]
+Max payoff difference (bp): 4.291678123991005e-12
+Max errors predicted probability, predicted bp: [2.52232124e-11 1.53564272e-10]
+PASS

@@ -1,0 +1,13 @@
+test_candidate_cli (test_r004.TestR004.test_candidate_cli) ... ok
+test_capture_and_tail (test_r004.TestR004.test_capture_and_tail) ... ok
+test_coverage (test_r004.TestR004.test_coverage) ... ok
+test_exact_match_and_ceiling (test_r004.TestR004.test_exact_match_and_ceiling) ... ok
+test_future_policy_roundtrip_and_ci (test_r004.TestR004.test_future_policy_roundtrip_and_ci) ... ok
+test_history_uses_past_only (test_r004.TestR004.test_history_uses_past_only) ... ok
+test_no_extrapolation (test_r004.TestR004.test_no_extrapolation) ... ok
+test_reestimate_q_per_sample (test_r004.TestR004.test_reestimate_q_per_sample) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.281s
+
+OK

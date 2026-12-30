@@ -1,0 +1,10 @@
+Calendar, hits, eligible, early/late fills: (134, 31, 24, 23, 24)
+state 144 max abs error 4.884981308350689e-15 limit 1e-08
+mark 48 max abs error 1.7195134205394424e-12 limit 1e-06
+bounds 190 max abs error 4.774847184307873e-12 limit 1e-06
+mass 144 max abs error 4.3298697960381105e-15 limit 1e-08
+region_bp 144 max abs error 1.6200374375330284e-12 limit 1e-06
+EV 48 max abs error 1.4814816040598089e-12 limit 1e-06
+realized_bp 94 max abs error 6.394884621840902e-12 limit 1e-06
+vs buy, per 134: {'E': 0.0, 'L': 0.0}
+PASS

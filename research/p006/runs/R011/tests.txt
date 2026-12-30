@@ -1,0 +1,14 @@
+test_blocks_and_predictions (test_r011.R011.test_blocks_and_predictions) ... ok
+test_calendar_and_flags (test_r011.R011.test_calendar_and_flags) ... ok
+test_frozen_non_event_and_policy_value (test_r011.R011.test_frozen_non_event_and_policy_value) ... ok
+test_prob_and_severity_history (test_r011.R011.test_prob_and_severity_history) ... ok
+test_reference_upper_not_post_order (test_r011.R011.test_reference_upper_not_post_order) ... ok
+test_remove_future_and_change_outcomes (test_r011.R011.test_remove_future_and_change_outcomes) ... ok
+test_robustness_and_floor (test_r011.R011.test_robustness_and_floor) ... ok
+test_scores_use_eligible_denominators (test_r011.R011.test_scores_use_eligible_denominators) ... ok
+test_train_only_identity (test_r011.R011.test_train_only_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.660s
+
+OK

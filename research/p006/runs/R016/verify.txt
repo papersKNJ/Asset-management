@@ -1,0 +1,12 @@
+base E 24 eligible 24 strategies
+base L 24 eligible 24 strategies
+oct E 23 eligible 24 strategies
+oct L 23 eligible 24 strategies
+r010 992 max abs difference 4.092726157978177e-12
+features 1240 max abs difference 6.465938895416912e-13
+prob 1488 max abs difference 2.957412092996492e-12
+ev 1488 max abs difference 6.802594043620047e-10
+pnl 1488 max abs difference 8.903988657493755e-13
+brier 96 max abs difference 2.9112823263233167e-13
+policy 96 max abs difference 1.4432899320127035e-14
+PASS

@@ -1,0 +1,16 @@
+test_aggregate (test_r001.Ledger.test_aggregate) ... ok
+test_causal_truncation (test_r001.Ledger.test_causal_truncation) ... ok
+test_four_contracts (test_r001.Ledger.test_four_contracts) ... ok
+test_not_conditioned_on_initial_new_trades (test_r001.Ledger.test_not_conditioned_on_initial_new_trades) ... ok
+test_price_quality_separate (test_r001.Ledger.test_price_quality_separate) ... ok
+test_day_filter (test_r001.Selection.test_day_filter) ... ok
+test_first_example (test_r001.Selection.test_first_example) ... ok
+test_first_touch (test_r001.Selection.test_first_touch) ... ok
+test_last_eligible (test_r001.Selection.test_last_eligible) ... ok
+test_no_cap (test_r001.Selection.test_no_cap) ... ok
+test_tie_and_exact (test_r001.Selection.test_tie_and_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.085s
+
+OK

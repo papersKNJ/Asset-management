@@ -1,0 +1,15 @@
+test_ablation (test_r017.R017.test_ablation) ... ok
+test_attribution (test_r017.R017.test_attribution) ... ok
+test_bootstrap (test_r017.R017.test_bootstrap) ... ok
+test_calendar (test_r017.R017.test_calendar) ... ok
+test_cut_future (test_r017.R017.test_cut_future) ... ok
+test_mass_ev_ledger (test_r017.R017.test_mass_ev_ledger) ... ok
+test_r016 (test_r017.R017.test_r016) ... ok
+test_retrain (test_r017.R017.test_retrain) ... ok
+test_small (test_r017.R017.test_small) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.449s
+
+OK
+PASS synthetic prior, severity score, positive scale, break-even

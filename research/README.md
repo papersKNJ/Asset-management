@@ -5,6 +5,7 @@
 | 연구 | 읽기 시작할 문서 | 분석 코드 | 집계표 | 검토 방법 |
 |---|---|---|---|---|
 | KOSPI 200 · 커버드콜 | [연구 안내](kospi200-covered-call/README.md) | [분석 코드](kospi200-covered-call/src/) | [실행별 집계](kospi200-covered-call/tables/) | [검산](kospi200-covered-call/verify.py) |
+| P006 · OTM 커버드 콜 | [연구 안내](p006/README.md) | [분석 코드](p006/src/) | [R001–R017](p006/runs/) | [실행별 검증](p006/reviews/) |
 | P002 · 한국 가치주 | [연구 안내](korea-value-trap/README.md) | [회귀와 배분](korea-value-trap/src/) | [실행별 결과](korea-value-trap/runs/) | [성과 분해](korea-value-trap/reports/PC28.md) · [집중도 검정](korea-value-trap/reports/PC29.md) · [검산](korea-value-trap/verify.py) |
 | P004 · 주식 하방위험 | [보고서 작성 안내](p004/README.md) | [종목·시장 분석](p004/src/) | [실행별 원표](p004/runs/) | [표별 근거](p004/EVIDENCE.md) · [검산](p004/CHECKS.md) |
 | P001 · 옵션 국면과 청산 | [종결 보고서](theta/FINAL.md) | [국면](../src/strangle/regime/) · [세타](theta/src/) · [후속 실험](theta/runs/) | [국면](../reports/regime/) · [세타](../reports/theta/) | [검증 기록](theta/reviews/) |

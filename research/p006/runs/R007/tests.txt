@@ -1,0 +1,13 @@
+test_calendar_and_quantity (test_r007.TestR007.test_calendar_and_quantity) ... ok
+test_discrimination (test_r007.TestR007.test_discrimination) ... ok
+test_known_boundary (test_r007.TestR007.test_known_boundary) ... ok
+test_policies (test_r007.TestR007.test_policies) ... ok
+test_scenarios (test_r007.TestR007.test_scenarios) ... ok
+test_secondary (test_r007.TestR007.test_secondary) ... ok
+test_trade_not_conditioning_order (test_r007.TestR007.test_trade_not_conditioning_order) ... ok
+test_truncate_and_blind_current_outcome (test_r007.TestR007.test_truncate_and_blind_current_outcome) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.607s
+
+OK

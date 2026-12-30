@@ -1,0 +1,15 @@
+test_boundaries (test_r009.R009.test_boundaries) ... ok
+test_calendar_and_fills (test_r009.R009.test_calendar_and_fills) ... ok
+test_chronology_and_prior (test_r009.R009.test_chronology_and_prior) ... ok
+test_ordered_paths (test_r009.R009.test_ordered_paths) ... ok
+test_positive_interval_and_timing (test_r009.R009.test_positive_interval_and_timing) ... ok
+test_ranks_and_ties_survive_csv (test_r009.R009.test_ranks_and_ties_survive_csv) ... ok
+test_remove_future_and_change_current_path_prices_fill (test_r009.R009.test_remove_future_and_change_current_path_prices_fill) ... ok
+test_resampling_and_matched_calendar (test_r009.R009.test_resampling_and_matched_calendar) ... ok
+test_scoring_and_policy (test_r009.R009.test_scoring_and_policy) ... ok
+test_strategy_nav (test_r009.R009.test_strategy_nav) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.763s
+
+OK

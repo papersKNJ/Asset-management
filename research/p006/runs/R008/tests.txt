@@ -1,0 +1,13 @@
+test_bootstrap (test_r008.R008.test_bootstrap) ... ok
+test_gains_and_sensitivities (test_r008.R008.test_gains_and_sensitivities) ... ok
+test_inputs (test_r008.R008.test_inputs) ... ok
+test_prefix_blind (test_r008.R008.test_prefix_blind) ... ok
+test_projection (test_r008.R008.test_projection) ... ok
+test_refit_gaps_and_fallback (test_r008.R008.test_refit_gaps_and_fallback) ... ok
+test_scores (test_r008.R008.test_scores) ... ok
+test_top_attribution (test_r008.R008.test_top_attribution) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.781s
+
+OK

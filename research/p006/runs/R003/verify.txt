@@ -1,0 +1,21 @@
+As of 2015-08-17 3 rows E/G unchanged without later observations/labels
+As of 2024-01-02 5883 rows E/G unchanged without later observations/labels
+As of 2026-01-09 7281 rows E/G unchanged without later observations/labels
+As of 2026-06-12 7572 rows E/G unchanged without later observations/labels
+Missing rows by mean strike distance
+otm  (-inf, 0.0]  (0.0, 3.0]  (3.0, 6.0]  (6.0, inf]
+m                                                   
+2            127           2           1           7
+5             66           1           6          27
+8             31           2           3         203
+Median absolute model-to-book liability gap, bp
+m
+2    4.285363
+5    1.328947
+8    0.312102
+Name: price_gap_bp, dtype: float64
+Largest negative contribution 2026-06-11 -75.0 pp. Remaining 133-month mean -4.503534713866709
+Block 3 all 5000 finite, interval [-7.50897109 -2.96356177]
+Block 6 all 5000 finite, interval [-7.8561223  -2.68133629]
+Block 12 all 5000 finite, interval [-8.21545274 -2.48259618]
+PASS
